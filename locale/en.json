@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sketch",
+    "description": "Bridge to Sketch's local MCP server (http://localhost:31126/mcp): inspect open documents and their layers, screenshots, symbol overrides and design assets, run code in Sketch, and validate designs against code.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@local/sketch-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg" },
+  "files": ["src/index.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

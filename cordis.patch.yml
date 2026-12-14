@@ -1,0 +1,19 @@
+# Config-only bundle: install this package and its patch inserts ONE row.
+# The row's PLUGIN CODE lives in ./src/index.js (@local/sketch-mcp): it
+# registers Sketch's own MCP tools (get_document_info, get_layer_tree_summary,
+# get_screenshot, get_symbol_overrides, get_design_assets, run_code, get_guide, ...)
+# via createMcpToolDefinition + stateless JSON-RPC directly to the server.
+# Do NOT point this row at '@deepseek-ai/dsh-mcp-client' alone: that bridge's
+# createConnection always probes 'server/discover', which Sketch's server
+# answers with HTTP 501 -> every connection dies in "Version negotiation
+# failed" and the tools stay 'disconnected'. The plugin file handles that by
+# talking raw JSON-RPC itself; one row, one serverName ('Sketch').
+- insert:
+    - id: sketch-mcp
+      name: '@local/sketch-mcp'
+      config:
+        serverName: Sketch
+        transport: streamable-http
+        url: http://localhost:31126/mcp
+        headers: {}
+        failOnStartupError: true
